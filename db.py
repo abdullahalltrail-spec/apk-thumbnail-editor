@@ -37,7 +37,6 @@ class Store:
     async def init(self):
         await self.users.create_index("referred_by")
         await self.tokens.create_index("expires_at", expireAfterSeconds=0)
-        await self.tokens.create_index("_id", unique=True)
         await self.rate_limits.create_index("expires_at", expireAfterSeconds=0)
         await self.rate_limits.create_index([("uid", 1), ("action", 1)], unique=True)
 
